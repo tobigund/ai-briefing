@@ -1,0 +1,479 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Dobby: Wie Context, Skills und Connectors ein KI-Modell in einen persönlichen Agenten verwandeln – mit Schritt-für-Schritt-Anleitung."><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dobby: Mein persönlicher KI-Agent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#F4F6F5; --surface:#FFFFFF; --ink:#14181A; --ink-soft:#4B5A55; --line:#D8DFDC;
+    --model:#7D8B85; --model-bg:#E9ECEA;
+    --erfahrung:#A9701F; --erfahrung-bg:#F3E4CD; --erfahrung-line:#D9AF74;
+    --kontext:#1E6E6A; --kontext-bg:#DBEEEC; --kontext-line:#7FC2BC;
+    --skills:#4D3FB8; --skills-bg:#E6E2F8; --skills-line:#A79AEA;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14181A; --surface:#1B2224; --ink:#EEF1EF; --ink-soft:#A6B2AD; --line:#2B3436;
+      --model:#7E8C86; --model-bg:#212927;
+      --erfahrung:#DFA25B; --erfahrung-bg:#3A2C17; --erfahrung-line:#7A5322;
+      --kontext:#54C2BA; --kontext-bg:#152E2C; --kontext-line:#215F59;
+      --skills:#9084EE; --skills-bg:#26205A; --skills-line:#463C99;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14181A; --surface:#1B2224; --ink:#EEF1EF; --ink-soft:#A6B2AD; --line:#2B3436;
+    --model:#7E8C86; --model-bg:#212927;
+    --erfahrung:#DFA25B; --erfahrung-bg:#3A2C17; --erfahrung-line:#7A5322;
+    --kontext:#54C2BA; --kontext-bg:#152E2C; --kontext-line:#215F59;
+    --skills:#9084EE; --skills-bg:#26205A; --skills-line:#463C99;
+  }
+
+  body{ background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',system-ui,sans-serif; }
+  .wrap{ max-width:960px; margin:0 auto; padding:36px 20px 70px; }
+
+  .pagetabs-input{ position:absolute; opacity:0; pointer-events:none; }
+  .pagetabs{ display:flex; gap:8px; margin-bottom:30px; border-bottom:1px solid var(--line); }
+  .pagetabs label{ font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.04em; color:var(--ink-soft); padding:10px 4px 12px; margin-bottom:-1px; border-bottom:2px solid transparent; cursor:pointer; }
+  .pagetabs label:hover{ color:var(--ink); }
+  #tab-arch:checked ~ .pagetabs label[for="tab-arch"],
+  #tab-guide:checked ~ .pagetabs label[for="tab-guide"]{ color:var(--ink); border-bottom-color:var(--skills); font-weight:600; }
+  .page{ display:none; }
+  #tab-arch:checked ~ #page-arch{ display:block; }
+  #tab-guide:checked ~ #page-guide{ display:block; }
+
+  .topnav{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:34px; }
+  .topnav a{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); text-decoration:none; padding:7px 12px; border:1px solid var(--line); border-radius:999px; }
+  .topnav a:hover{ border-color:var(--ink-soft); color:var(--ink); }
+
+  .section{ padding:30px 0; }
+  .section + .section{ border-top:1px solid var(--line); }
+  .section > summary{ display:block; cursor:pointer; list-style:none; padding:16px 0 16px; margin:-16px 0; border-radius:10px; position:relative; }
+  .section > summary::-webkit-details-marker{ display:none; }
+  .section > summary:hover{ background:var(--surface); }
+  .section > summary:focus-visible{ outline:2px solid var(--skills); outline-offset:3px; }
+  .chev{ position:absolute; top:22px; right:6px; font-family:'IBM Plex Mono',monospace; font-size:20px; color:var(--ink-soft); transition:transform .2s ease; }
+  .section[open] > summary .chev{ transform:rotate(90deg); }
+  .body{ padding-top:16px; }
+
+  .num{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; color:var(--ink-soft); }
+  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(30px,6vw,46px); margin:6px 40px 4px 0; letter-spacing:-0.01em; text-wrap:balance; }
+  .sub{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:clamp(15px,2.2vw,19px); color:var(--ink-soft); max-width:620px; line-height:1.4; text-wrap:balance; margin:0; padding-right:40px; }
+
+  /* Page 1 / Section 1 */
+  .compare{ display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 16px; font-family:'IBM Plex Mono',monospace; font-size:clamp(14px,2.4vw,17px); margin-bottom:26px; }
+  .compare .eq{ color:var(--ink-soft); }
+  .compare .no{ color:var(--model); text-decoration:line-through; text-decoration-color:var(--model); }
+  .terms{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .term{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .term .t{ font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.05em; margin-bottom:8px; }
+  .term .d{ font-size:13px; line-height:1.4; color:var(--ink-soft); }
+  .term.model .t{ color:var(--model); }
+  .term.kontext .t{ color:var(--kontext); }
+  .term.skills .t{ color:var(--skills); }
+  .term.erfahrung .t{ color:var(--erfahrung); }
+
+  /* Page 1 / Section 2 diagram */
+  .diagram-scroll{ overflow-x:auto; }
+  svg{ width:100%; height:auto; display:block; min-width:560px; }
+  figure{ margin:20px 0 6px; }
+  figcaption{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.03em; color:var(--ink-soft); margin-top:10px; }
+
+  .loop-note{ margin-top:14px; background:var(--erfahrung-bg); border:1px solid var(--erfahrung-line); border-radius:12px; padding:12px 16px; font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.5; color:var(--ink); }
+  .loop-note b{ color:var(--erfahrung); }
+
+  .enterprise-note{ margin-top:14px; background:var(--kontext-bg); border:1px solid var(--kontext-line); border-radius:12px; padding:14px 16px; }
+  .enterprise-note .q{ font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:14.5px; color:var(--ink); margin-bottom:6px; }
+  .enterprise-note .a{ font-family:'IBM Plex Sans',sans-serif; font-size:13px; line-height:1.55; color:var(--ink); }
+  .enterprise-note .a b{ color:var(--kontext); }
+
+  /* Page 1 / Section 3 */
+  .distinction{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px; }
+  .dbox{ flex:1; min-width:220px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .dbox .t{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:700; letter-spacing:.04em; }
+  .dbox .d{ font-size:13px; color:var(--ink-soft); margin-top:5px; }
+  .dbox.skill .t{ color:var(--skills); }
+  .dbox.agent .t{ color:var(--ink); }
+
+  .skill-rows{ display:flex; flex-direction:column; gap:10px; }
+  .skill-row{ display:grid; grid-template-columns:150px 190px 1fr; gap:18px; align-items:start; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px 24px; }
+  .skill-row.highlight{ background:var(--skills-bg); border-color:var(--skills-line); }
+  .skill-row .name{ font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:21px; color:var(--ink); }
+  .skill-row .q{ font-family:'IBM Plex Sans',sans-serif; font-size:14.5px; color:var(--ink-soft); padding-top:3px; }
+  .skill-row .list{ font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:var(--ink); line-height:1.65; }
+
+  .punchline{ margin-top:38px; padding-top:22px; border-top:1px solid var(--line); font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,3vw,23px); text-wrap:balance; }
+
+  /* Page 2: guide */
+  .steps{ display:flex; flex-direction:column; gap:10px; }
+  .step{ display:grid; grid-template-columns:44px 1fr; gap:16px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; align-items:start; }
+  .stepnum{ font-family:'Fraunces',serif; font-weight:600; font-size:26px; color:var(--skills-line); line-height:1; }
+  .stepname{ font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:16px; color:var(--ink); margin-bottom:4px; }
+  .stepdesc{ font-size:13.5px; color:var(--ink-soft); line-height:1.5; }
+  .reftag{ display:inline-block; margin-top:6px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.03em; padding:3px 9px; border-radius:999px; background:var(--skills-bg); color:var(--skills); border:1px solid var(--skills-line); }
+
+  .tipgroup{ margin-bottom:26px; }
+  .tipgroup:last-child{ margin-bottom:0; }
+  .tiplabel{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; }
+  .tipblock{ margin-bottom:14px; }
+  .tipblock:last-child{ margin-bottom:0; }
+  .tiplead{ font-size:14px; color:var(--ink); margin-bottom:6px; }
+  .promptcard{ background:var(--surface); border:1px solid var(--kontext-line); border-left:4px solid var(--kontext); border-radius:10px; padding:12px 15px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; line-height:1.6; color:var(--ink); }
+  .promptcard .plabel{ display:block; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--kontext); margin-bottom:6px; }
+  .promptcard.skills{ border-left-color:var(--skills); }
+  .promptcard.skills .plabel{ color:var(--skills); }
+  .placeholder{ background:var(--surface); border:1px dashed var(--line); border-radius:10px; padding:14px 16px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-soft); }
+
+  .promptdetails{ background:var(--surface); border:1px solid var(--kontext-line); border-left:4px solid var(--kontext); border-radius:10px; padding:2px 16px 4px; }
+  .promptdetails summary{ cursor:pointer; list-style:none; padding:12px 0; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.04em; font-weight:600; color:var(--kontext); }
+  .promptdetails summary::-webkit-details-marker{ display:none; }
+  .promptdetails[open] summary{ padding-bottom:8px; }
+  .promptbody{ font-family:'IBM Plex Sans',sans-serif; font-size:13.5px; line-height:1.65; color:var(--ink); padding-bottom:14px; }
+  .promptbody p{ margin:0 0 10px; }
+  .promptbody ol, .promptbody ul{ margin:0 0 10px; padding-left:22px; }
+  .promptbody li{ margin-bottom:9px; }
+  .promptbody li:last-child{ margin-bottom:0; }
+
+  .contact-list{ display:flex; flex-direction:column; gap:12px; }
+  .contact-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 18px; }
+  .contact-row .clabel{ font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:14px; color:var(--ink); min-width:140px; }
+  .contact-row a{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--kontext); text-decoration:none; word-break:break-all; }
+  .contact-row a:hover{ text-decoration:underline; }
+
+  @media (max-width:640px){
+    .terms{ grid-template-columns:repeat(2,1fr); }
+    .skill-row{ grid-template-columns:1fr; gap:6px; }
+    .contact-row .clabel{ min-width:auto; width:100%; }
+  }
+</style>
+
+<div class="wrap">
+  <input type="radio" name="page" id="tab-arch" class="pagetabs-input" checked>
+  <input type="radio" name="page" id="tab-guide" class="pagetabs-input">
+  <div class="pagetabs">
+    <label for="tab-arch">Architektur</label>
+    <label for="tab-guide">Anleitung</label>
+  </div>
+
+  <div id="page-arch" class="page">
+  <nav class="topnav">
+    <a href="#intro">01 Einführung</a>
+    <a href="#setup">02 Dobby Setup</a>
+    <a href="#skills">03 Skills &amp; Agenten</a>
+  </nav>
+
+  <details class="section" id="intro" open>
+    <summary>
+      <div class="num">01</div>
+      <h1>VP Sales vs. Praktikant</h1>
+      <p class="sub">Unterschied: Erfahrung, Kontext, Skills &mdash; nicht der IQ.</p>
+      <span class="chev">&rsaquo;</span>
+    </summary>
+    <div class="body">
+      <div class="compare"><span class="no">IQ VP</span><span class="eq">≈</span><span class="no">IQ Praktikant</span><span class="eq">&nbsp;&mdash;&nbsp;Unterschied liegt woanders →</span></div>
+
+      <div class="terms">
+        <div class="term model"><div class="t">IQ</div><div class="d">Modell&#8209;Performance</div></div>
+        <div class="term kontext"><div class="t">KONTEXT</div><div class="d">Context&#8209;Files: Rolle, Kunden, Deals, Unternehmen</div></div>
+        <div class="term skills"><div class="t">SKILLS</div><div class="d">Skills &amp; Tools, die die Fähigkeiten nutzen</div></div>
+        <div class="term erfahrung"><div class="t">ERFAHRUNG</div><div class="d">Historische Daten &amp; Learnings aus KI&#8209;Interaktionen</div></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section" id="setup" open>
+    <summary>
+      <div class="num">02</div>
+      <h1>Mein Setup: Dobby</h1>
+      <p class="sub">Wie Context, Skills und Connectors ein KI&#8209;Modell in meinen persönlichen Agenten verwandeln.</p>
+      <span class="chev">&rsaquo;</span>
+    </summary>
+    <div class="body">
+      <figure>
+        <div class="diagram-scroll">
+        <svg viewBox="0 0 980 600" role="img" aria-label="Ein Rahmen namens Dobby umschließt drei übereinanderliegende Layer: Skills, Context und Connector. Darunter, außerhalb des Rahmens, steht ein austauschbares KI-Modell, das über einen Pfeil in den Rahmen läuft, mit einem Pro-Tipp zur Modellwahl daneben. Ein Feedback-Pfeil führt vom Rahmen zurück in den Context-Layer, beschriftet mit Learnings.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--erfahrung)"></path>
+            </marker>
+            <marker id="arrow-model" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--model)"></path>
+            </marker>
+          </defs>
+
+          <!-- Dobby frame: Identity lies within the three stacked layers -->
+          <rect x="30" y="26" width="860" height="402" rx="20" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"></rect>
+          <text x="54" y="66" font-family="Fraunces" font-weight="600" font-size="24" fill="var(--ink)">Dobby</text>
+          <text x="54" y="86" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-soft)">Agent.md &middot; CLAUDE.md &middot; System Prompt</text>
+          <text x="54" y="102" font-family="IBM Plex Mono" font-size="10.5" fill="var(--ink-soft)">Persönlichkeit &middot; Dos &amp; Don&#8217;ts &middot; Routing: Subagenten &middot; Tools &middot; Skills</text>
+          <line x1="54" y1="112" x2="866" y2="112" stroke="var(--line)" stroke-width="1.5"></line>
+
+          <!-- Skill layer -->
+          <rect x="54" y="122" width="812" height="80" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"></rect>
+          <rect x="54" y="122" width="7" height="80" rx="3.5" fill="var(--skills)"></rect>
+          <text x="78" y="152" font-family="IBM Plex Sans" font-size="18" font-weight="600" fill="var(--ink)">Skill&#8209;Layer</text>
+          <text x="78" y="172" font-family="IBM Plex Mono" font-size="11.5" fill="var(--ink-soft)">23 Skills &middot; Sourcing &rarr; Prep &rarr; Outreach &rarr; Deal &rarr; Meta</text>
+          <rect x="78" y="182" width="54" height="18" rx="9" fill="var(--skills-bg)"></rect>
+          <text x="105" y="195" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="var(--skills)">SKILLS</text>
+
+          <!-- Context layer -->
+          <rect x="54" y="214" width="812" height="80" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"></rect>
+          <rect x="54" y="214" width="7" height="80" rx="3.5" fill="var(--kontext)"></rect>
+          <text x="78" y="244" font-family="IBM Plex Sans" font-size="18" font-weight="600" fill="var(--ink)">Context&#8209;Layer</text>
+          <text x="78" y="264" font-family="IBM Plex Mono" font-size="11.5" fill="var(--ink-soft)">ICP &middot; Team &middot; Produkte &middot; Wettbewerb &middot; Case Studies &middot; Personas</text>
+          <rect x="78" y="274" width="62" height="18" rx="9" fill="var(--kontext-bg)"></rect>
+          <text x="109" y="287" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="var(--kontext)">KONTEXT</text>
+
+          <!-- Connector layer -->
+          <rect x="54" y="306" width="812" height="106" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"></rect>
+          <rect x="54" y="306" width="7" height="106" rx="3.5" fill="var(--erfahrung)"></rect>
+          <text x="78" y="336" font-family="IBM Plex Sans" font-size="18" font-weight="600" fill="var(--ink)">Connector&#8209;Layer</text>
+          <text x="78" y="356" font-family="IBM Plex Mono" font-size="11.5" fill="var(--ink-soft)">Gmail &middot; Kalender &middot; HubSpot &middot; Slack &middot; Glean &middot; Lusha &middot; MCP</text>
+          <rect x="78" y="366" width="82" height="18" rx="9" fill="var(--erfahrung-bg)"></rect>
+          <text x="119" y="379" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="var(--erfahrung)">ERFAHRUNG</text>
+          <rect x="168" y="366" width="74" height="18" rx="9" fill="var(--skills-bg)"></rect>
+          <text x="205" y="379" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="var(--skills)">WERKZEUG</text>
+
+          <!-- KI-Modell: austauschbar, außerhalb des Dobby-Rahmens -->
+          <rect x="250" y="478" width="420" height="68" rx="14" fill="var(--model-bg)" stroke="var(--model)" stroke-width="1.5" stroke-dasharray="5 5"></rect>
+          <text x="276" y="508" font-family="IBM Plex Mono" font-size="14" font-weight="600" fill="var(--model)">KI&#8209;MODELL</text>
+          <text x="276" y="527" font-family="IBM Plex Mono" font-size="11" fill="var(--model)">austauschbar &middot; kein Hebel</text>
+
+          <!-- Pfeil: Modell läuft in Dobby -->
+          <line x1="460" y1="478" x2="460" y2="432" stroke="var(--model)" stroke-width="2.5" marker-end="url(#arrow-model)"></line>
+          <text x="470" y="460" font-family="IBM Plex Mono" font-size="10.5" fill="var(--model)">läuft auf</text>
+
+          <!-- Pro-Tipp: modellagnostisches Set-up, neben dem KI-Modell -->
+          <path d="M702,500 C 682,502 672,508 672,522" fill="none" stroke="var(--erfahrung)" stroke-width="2" marker-end="url(#arrow)"></path>
+          <text x="708" y="498" font-family="IBM Plex Mono" font-size="10.5" fill="var(--erfahrung)">
+            <tspan x="708" dy="0" font-weight="600">PRO&#8209;TIPP:</tspan>
+            <tspan x="708" dy="13">Modellagnostisches Set&#8209;up</tspan>
+            <tspan x="708" dy="13">wählen &mdash; eines, bei dem Modelle</tspan>
+            <tspan x="708" dy="13">mehrerer Anbieter direkt</tspan>
+            <tspan x="708" dy="13">verfügbar sind (z.&nbsp;B. Glean).</tspan>
+          </text>
+
+          <!-- feedback loop: Dobby -> Context (Learnings) -->
+          <path d="M890,70 C 930,70 940,100 940,150 L940,254 L868,254" fill="none" stroke="var(--erfahrung)" stroke-width="2.5" marker-end="url(#arrow)"></path>
+          <text x="948" y="225" font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="var(--erfahrung)" transform="rotate(90 948 225)">LEARNINGS</text>
+        </svg>
+        </div>
+        <figcaption>Dobby = Rahmen aus Skills, Context, Connector &middot; läuft auf einem austauschbaren KI-Modell &middot; Learnings fließen zurück in Context</figcaption>
+      </figure>
+
+      <div class="loop-note"><b>Learnings &mdash;</b> learnings/[skill].md &middot; destillierte Erfahrung &middot; fließt zurück in Context &amp; Skills</div>
+
+      <div class="enterprise-note">
+        <div class="q">Ihr braucht Unternehmens&#8209;Compliance &amp; Governance?</div>
+        <div class="a"><b>Lösung:</b> Enterprise&#8209;Ready &amp; unternehmensweite Context&#8209;Layer wie Glean funktionieren mit Millionen von Dokumenten, DSGVO&#8209; &amp; ISO&#8209;konformen Sicherheitsstandards und Governance, die ein &bdquo;Ja&ldquo; von eurer IT&#8209;Abteilung zum Kinderspiel macht.</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section" id="skills" open>
+    <summary>
+      <div class="num">03</div>
+      <h1>Skills &amp; Agenten</h1>
+      <p class="sub">Zwei Bausteine, eine Unterscheidung.</p>
+      <span class="chev">&rsaquo;</span>
+    </summary>
+    <div class="body">
+      <div class="distinction">
+        <div class="dbox skill"><div class="t">SKILL</div><div class="d">= Fähigkeit</div></div>
+        <div class="dbox agent"><div class="t">AGENT</div><div class="d">= Automatisierung, führt 1+ Skill(s) aus</div></div>
+      </div>
+
+      <div class="skill-rows">
+        <div class="skill-row">
+          <div class="name">Sourcing</div>
+          <div class="q">Wen ansprechen?</div>
+          <div class="list">signal-sourcing &middot; lead-checker &middot; account-scanner &middot; abgleich-firmenliste</div>
+        </div>
+        <div class="skill-row">
+          <div class="name">Vorbereitung</div>
+          <div class="q">Was muss ich wissen?</div>
+          <div class="list">company-research &middot; account-mapper &middot; discovery-preparation &middot; meeting-transcript</div>
+        </div>
+        <div class="skill-row">
+          <div class="name">Outreach</div>
+          <div class="q">Wie ansprechen?</div>
+          <div class="list">cold-outreach-sequence &middot; outreach-briefing &middot; linkedin-post-creator &middot; aeo-prospecting &middot; contact-creator</div>
+        </div>
+        <div class="skill-row">
+          <div class="name">Deal&#8209;Execution</div>
+          <div class="q">Wie abschließen?</div>
+          <div class="list">deal-coaching &middot; deal-orchestrator &middot; deal-follow-up &middot; deal-room-content &middot; rfp-responder</div>
+        </div>
+        <div class="skill-row highlight">
+          <div class="name">Meta</div>
+          <div class="q">Wie skalieren?</div>
+          <div class="list">daily-briefing &middot; email-orchestrator &middot; weekly-product-update &middot; weekly-skill-discovery</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <p class="punchline">Modell&#8209;IQ kannst du nicht ändern. Erfahrung, Kontext und Skills schon.</p>
+  </div>
+
+  <div id="page-guide" class="page">
+  <nav class="topnav">
+    <a href="#steps">01 Schritt für Schritt</a>
+    <a href="#tips">02 Praktische Tipps</a>
+    <a href="#contact">03 Kontakt</a>
+  </nav>
+
+  <details class="section" id="steps" open>
+    <summary>
+      <div class="num">01</div>
+      <h1>Schritt für Schritt</h1>
+      <p class="sub">Vom leeren Ordner zum laufenden Agenten.</p>
+      <span class="chev">&rsaquo;</span>
+    </summary>
+    <div class="body">
+      <div class="steps">
+        <div class="step">
+          <div class="stepnum">1</div>
+          <div>
+            <div class="stepname">Set&#8209;up wählen</div>
+            <div class="stepdesc">Lokale Ordner&#8209;Struktur (individuell &middot; nur auf dem eigenen Rechner) &middot; GitHub Repo / Obsidian (kleine Teams) &middot; Glean (unternehmensweit)</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepnum">2</div>
+          <div>
+            <div class="stepname">Identität aufbauen / definieren</div>
+            <div class="stepdesc">Persönlichkeit, Dos &amp; Don&#8217;ts, Routing &mdash; das Fundament, auf dem alles andere sitzt.</div>
+            <span class="reftag">Prompt in Sektion 2</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepnum">3</div>
+          <div>
+            <div class="stepname">Tools / Konnektoren anbinden</div>
+            <div class="stepdesc">E&#8209;Mail, Kalender, CRM &mdash; erst lesend, Schreibrechte bewusst und einzeln freigeben.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepnum">4</div>
+          <div>
+            <div class="stepname">Wichtige Kontextfiles aufbauen</div>
+            <div class="stepdesc">Alles, was in (fast) jeder Session wichtig ist: ICP, Wettbewerber, Produkte etc.</div>
+            <span class="reftag">KI dafür nutzen &mdash; Sektion 2</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepnum">5</div>
+          <div>
+            <div class="stepname">Skills aufbauen</div>
+            <div class="stepdesc">Neu mit KI umsetzen oder bestehende Skills &bdquo;migrieren&ldquo;.</div>
+            <span class="reftag">Siehe Sektion 2</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepnum">6</div>
+          <div>
+            <div class="stepname">Ready</div>
+            <div class="stepdesc">Optimiere &bdquo;on the go&ldquo; &mdash; kein Setup muss beim Start fertig sein.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section" id="tips" open>
+    <summary>
+      <div class="num">02</div>
+      <h1>Praktische &amp; operative Tipps</h1>
+      <p class="sub">Konkrete Prompts zum Nachbauen.</p>
+      <span class="chev">&rsaquo;</span>
+    </summary>
+    <div class="body">
+      <div class="tipgroup">
+        <div class="tiplabel">a &middot; Prompt zum Einstieg</div>
+        <details class="promptdetails">
+          <summary>Prompt anzeigen &amp; kopieren</summary>
+          <div class="promptbody">
+            <p>Du hilfst mir jetzt dabei, mir meinen eigenen persönlichen KI-Agenten aufzubauen &mdash; eine CLAUDE.md, die als Steuerzentrale für meinen Claude-Assistenten dient. Ich bin komplett neu darin. Führe mich Schritt für Schritt durch ein Gespräch, nicht durch ein Riesenformular: Stelle eine Frage (oder einen kleinen zusammengehörigen Frageblock), warte auf meine Antwort, hake bei Bedarf nach, und geh dann erst zum nächsten Thema. Sei dabei konkret und gib mir wo hilfreich Beispiele oder Vorschläge, an denen ich mich orientieren kann &mdash; ich weiß oft noch nicht, was möglich ist.</p>
+            <p>Wichtigste Leitplanke: Baue NICHT automatisch ein hochkomplexes Multi-Agenten-System. Die Tiefe der finalen CLAUDE.md muss zu meinem tatsächlichen Bedarf passen. Wenn ich nur einen einfachen, persönlichen Assistenten will, bekomme ich eine schlanke Datei mit einer Identität &mdash; keine Subagenten-Tabelle, kein Routing-System, kein Overengineering. Nur wenn sich im Gespräch zeigt, dass ich klar abgrenzbare Spezialaufgaben habe, schlägst du vor, das in Subagenten aufzuteilen, und erklärst kurz, was das bedeutet und ob ich das wirklich will.</p>
+            <p>Arbeite folgende Themenblöcke der Reihe nach ab (in natürlicher Gesprächsform, nicht als Fragebogen):</p>
+            <ol>
+              <li><strong>Wer bin ich / Kontext:</strong> Beruf oder Rolle, momentaner Alltag, größte wiederkehrende Aufgaben oder Herausforderungen, in denen ein Assistent helfen soll. Frag ruhig nach 2-3 konkreten Beispielsituationen aus meinem Alltag.</li>
+              <li><strong>Für wen ist der Agent da:</strong> Nur für mich persönlich, oder soll er auch mit anderen interagieren (Kolleg:innen, Kund:innen, Familie)? Das beeinflusst z. B., wie vorsichtig er bei nach außen gerichteten Aktionen sein muss.</li>
+              <li><strong>Prioritäten:</strong> Was sind meine 2-4 wichtigsten Ziele oder Werte, an denen sich der Assistent orientieren soll, wenn er abwägen muss?</li>
+              <li><strong>Persönlichkeit &amp; Ton:</strong> Soll der Assistent eher direkt und ehrlich sein (auch mal widersprechen) oder vorsichtig und zurückhaltend? Ein Sparringspartner, der auch mal Gegenposition bezieht, oder eher ausführend? Duzen oder Siezen? Welche Sprache primär (Deutsch/Englisch/gemischt)? Gibt es einen Tonfall, der mir explizit auf die Nerven geht (z. B. übertrieben freundlich, zu förmlich)?</li>
+              <li><strong>Harte Grenzen (Dos &amp; Don&#8217;ts):</strong> Was darf der Agent NIEMALS autonom tun, ohne vorher zu fragen? Frag hier gezielt nach typischen Risikobereichen und lass mich sie einzeln bestätigen oder verneinen: Mails/Nachrichten an Dritte verschicken, Geld bewegen oder Zahlungen auslösen, Daten oder Dateien löschen, Termine für andere absagen/verschieben, Verträge oder rechtlich bindende Dinge unterschreiben, Dinge in meinem Namen öffentlich posten. Frag auch, ob es Bereiche gibt, die für mich generell tabu sind.</li>
+              <li><strong>Subagenten/Spezialisten:</strong> Erkläre kurz, was das ist (separate &bdquo;Rollen&ldquo; für abgegrenzte Aufgabenbereiche, z. B. eine für Recherche, eine für Text-Entwürfe). Frag, ob meine Aufgaben vielfältig/komplex genug sind, dass sich das lohnt, oder ob eine einzelne, einheitliche Identität für den Start reicht. Im Zweifel empfiehl das Einfache.</li>
+              <li><strong>Connectors/Tools:</strong> Welche externen Systeme sollen angebunden werden (E-Mail, Kalender, CRM, Notion, Trello etc.)? Frag für JEDEN gewünschten Connector einzeln, welche Rechte er haben soll: nur lesen, lesen+entwerfen (z. B. Mail-Entwurf, aber nicht senden), oder voll lesen+schreiben+senden. Mach deutlich, dass &bdquo;senden&ldquo;-Rechte besonders kritisch sind.</li>
+              <li><strong>Lern-/Feedback-Mechanismus:</strong> Möchte ich, dass der Assistent aus Korrekturen oder Feedback lernt und sich das irgendwo merkt (z. B. eine Learnings-Datei, die er selbstständig pflegt und regelmäßig konsultiert)? Oder reicht es, wenn ich ihm bei Bedarf manuell Kontext gebe?</li>
+              <li><strong>Sprache &amp; Stil des Outputs:</strong> Wie sollen Antworten aussehen &mdash; kurz und knapp, ausführlich mit Begründung, mit oder ohne Bullet-Points, formell oder locker?</li>
+            </ol>
+            <p>Stelle diese Themenblöcke NICHT alle auf einmal, sondern nacheinander, in sinnvoller Reihenfolge (z. B. erst Kontext, dann Ton, dann Grenzen, dann Tools, dann Rest). Fasse am Ende jedes Blocks kurz zusammen, was du verstanden hast, bevor du weitermachst, damit ich korrigieren kann.</p>
+            <p><strong>Am Ende</strong>, wenn alle Themen geklärt sind, fasse noch einmal alles kompakt zusammen und frag mich explizit, ob es passt, bevor du die Datei schreibst. Erstelle dann eine vollständige, sofort einsetzbare <code>CLAUDE.md</code> mit klarer Struktur, angelehnt an folgende Abschnitte &mdash; aber lass Abschnitte weg, die für meinen Fall keinen Mehrwert haben (z. B. keine Subagenten-Tabelle, wenn ich keine will):</p>
+            <ul>
+              <li><strong>Identity/Persona:</strong> Name des Assistenten (schlag mir gerne einen vor, wenn ich keinen will), Rolle, Persönlichkeit, Tonfall, Anrede, Sprache</li>
+              <li><strong>Nutzer-Kontext:</strong> Wer ich bin, mein Alltag/Beruf, relevanter Hintergrund</li>
+              <li><strong>Prioritäten:</strong> Meine Kernziele/Werte als Entscheidungs-Kompass</li>
+              <li><strong>Dos &amp; Don&#8217;ts:</strong> Explizite Liste harter Grenzen, was NIE ohne Rückfrage passieren darf</li>
+              <li><strong>Subagenten/Routing</strong> (nur falls gewünscht): Kurze Tabelle, wann welche &bdquo;Rolle&ldquo; greift</li>
+              <li><strong>Connectors:</strong> Liste der angebundenen Tools mit jeweiligem Rechteumfang (lesen/schreiben/senden)</li>
+              <li><strong>Learnings-Hinweis</strong> (nur falls gewünscht): Kurzer Hinweis, dass und wie sich der Assistent Feedback merken und künftig berücksichtigen soll</li>
+            </ul>
+            <p>Gib mir die fertige CLAUDE.md am Ende als vollständigen, copy-paste-fähigen Markdown-Codeblock aus, bereit zum Speichern. Leg jetzt mit der ersten Frage los.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="tipgroup">
+        <div class="tiplabel">b &middot; Kontextfiles&#8209;Tipps</div>
+
+        <div class="tipblock">
+          <div class="tiplead">ICP im Chat definieren</div>
+          <div class="promptcard"><span class="plabel">Prompt</span>&bdquo;Lege in deinem Kontext&#8209;Ordner ein ICP (Ideal Customer Profile) als Markdown ab. Mein ICP ist: &hellip;&ldquo;</div>
+        </div>
+
+        <div class="tipblock">
+          <div class="tiplead">Produktbeschreibungen von der Webseite ziehen lassen</div>
+          <div class="promptcard"><span class="plabel">Prompt</span>&bdquo;Schau dir meine Unternehmenswebseite an und schreibe daraus die wesentlichen Produkt&#8209; &amp; Service&#8209;Informationen in eine Markdown&#8209;Datei, die du in deinem Context&#8209;Ordner ablegst.&ldquo;</div>
+        </div>
+
+        <div class="tipblock">
+          <div class="tiplead">Agenten Wettbewerbsrecherche machen lassen</div>
+          <div class="promptcard"><span class="plabel">Prompt</span>&bdquo;Recherchiere unsere wichtigsten Wettbewerber und erstelle daraus eine Markdown&#8209;Datei in meinem Context&#8209;Ordner.&ldquo;</div>
+          <div class="loop-note" style="margin-top:8px"><b>Pro&#8209;Tipp (dynamische Märkte):</b> &bdquo;Erstelle basierend auf dieser Analyse einen wiederkehrenden Skill, der einmal im Monat eine tiefgehende Wettbewerbsrecherche durchführt, neue Wettbewerber hinzufügt und bestehende auf neue Produkt&#8209;Updates prüft. Der Skill soll die Wettbewerberübersicht im Context&#8209;Ordner aktualisieren.&ldquo;</div>
+        </div>
+      </div>
+
+      <div class="tipgroup">
+        <div class="tiplabel">c &middot; Zu Skills</div>
+
+        <div class="tipblock">
+          <div class="tiplead">Neue Skills im Chat aufbauen &mdash; analog zum Wettbewerbsrecherche&#8209;Tipp</div>
+          <div class="promptcard skills"><span class="plabel">Wichtig</span>Ziel&#8209; / Referenzbeispiele mitgeben, wie &bdquo;gut&ldquo; aussieht &mdash; sonst rät die KI.</div>
+        </div>
+
+        <div class="tipblock">
+          <div class="tiplead">Bestehende Skills hochladen &amp; integrieren</div>
+          <div class="promptcard skills"><span class="plabel">Prompt</span>&bdquo;Im Anhang findest du einen Skill für XYZ. Passe diesen Skill auf dein Set&#8209;up an und füge ihn zu deinen Skills hinzu.&ldquo;</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section" id="contact" open>
+    <summary>
+      <div class="num">03</div>
+      <h1>Kontakt für Rückfragen</h1>
+      <p class="sub">Falls es hakt.</p>
+      <span class="chev">&rsaquo;</span>
+    </summary>
+    <div class="body">
+      <div class="contact-list">
+        <div class="contact-row"><span class="clabel">Tobias Gundermann</span><a href="https://www.linkedin.com/in/tobias-gundermann/" target="_blank" rel="noopener">linkedin.com/in/tobias&#8209;gundermann</a></div>
+        <div class="contact-row"><span class="clabel">Mehr zu KI</span><a href="https://www.glean.com/content-hub" target="_blank" rel="noopener">glean.com/content&#8209;hub</a></div>
+      </div>
+    </div>
+  </details>
+
+  <p class="punchline">Dein Set&#8209;up muss nicht perfekt starten. Es muss nur starten.</p>
+  </div>
+</div>
+
+</body></html>
