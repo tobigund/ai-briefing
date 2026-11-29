@@ -362,6 +362,311 @@
   Zuletzt <div class="foot">. Ältere Ausgaben (bis KW 43) haben noch keine Rubriken.
   Zeitstrahl, Themenleiste, Suche und Blättern entstehen automatisch. CSS und Skript nicht ändern.
 -->
+<section class="edition" id="2026-kw48" data-kw="48" data-year="2026" data-range="23.11.–29.11.2026" data-date="2026-11-29">
+
+  <header class="masthead">
+  <div class="radar">KI-Wochenrückblick</div>
+  <h1>Jensen Huang ist zurück an der Spitze von Nvidia — und im Firmengeschäft gelten neue Regeln: OpenAI baut an einer Bedeutungsschicht für Unternehmensdaten, Anthropic lässt Agenten Code freigeben, die USA schließen das Schlupfloch für gemietete Chips</h1>
+  <div class="dateline">
+    <span><b>Ausgabe:</b> KW 48, 2026</span>
+    <span><b>Zeitraum:</b> 23.11.–29.11.2026</span>
+  </div>
+</header>
+
+<section class="summary">
+  <p class="eyebrow">Das Wichtigste in Kürze</p>
+  <p>Die wichtigste Nachricht der Woche kommt vom größten Chiplieferanten der KI-Branche: Nvidia setzte Jensen Huang knapp zwei Wochen nach seinem Rücktritt wieder als Chef ein, die Aktie sprang um rund 30 Prozent. Neue Flaggschiff-Modelle der großen Labore gab es nicht, dafür Produktarbeit: Anthropic startete Claude Ship, dessen Agenten Programmcode prüfen, reparieren und nach einer schriftlichen Richtlinie sogar freigeben dürfen, und OpenAI machte GPT-6.2 Sol zum Standardmodell im Chat von ChatGPT, während Chat und Work unter einem gemeinsamen Nutzungskontingent zusammenwachsen.</p>
+  <p>Im Unternehmensgeschäft zeigt OpenAI, wo es die Schwachstelle von Agenten sieht: Mit „Athena“ baut es laut Bericht eine Schicht, die Begriffen wie Umsatz oder Kundenzahl eine verbindliche Bedeutung gibt, und mit „Private Inference“ testet es Rechenumgebungen, in denen OpenAI Kundenanfragen nicht einsehen kann. Anthropic meldet 700 Millionen monatliche Downloads seiner Agenten-Schnittstelle MCP und eine Freigabe durch Administratoren für ganze Belegschaften.</p>
+</section>
+
+<div class="rubric"><span class="num">01</span><h3>Neue Modelle &amp; Launches</h3></div>
+
+<article>
+  <div class="kicker">Anthropic · Programmier-Agenten <span class="tag">· 23. Nov.</span></div>
+  <h2>Claude Ship: Anthropics Agenten prüfen Code, beheben Fehler — und dürfen Routineänderungen selbst freigeben</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Anthropic hat Claude Ship vorgestellt, ein Paket aus drei Teilen für Entwicklungsteams. „Code Review“ ist allgemein verfügbar und markiert Probleme in vorgeschlagenen Änderungen. „PR Steward“ (Beta) kümmert sich um fehlgeschlagene automatische Tests, Konflikte beim Zusammenführen von Code und Anmerkungen aus Reviews und hinterlässt bei jedem Schritt, was geändert wurde und wie es sich zurücknehmen lässt.</p>
+    <p>Am weitesten geht „Claude Approvals“ (Beta): Das Team schreibt in normaler Sprache eine Freigaberichtlinie, legt sie als Datei im eigenen Code-Archiv ab, und Claude gibt Änderungen danach frei. Teams bestimmen, wo das läuft, wie gründlich geprüft wird (Quick, Standard oder Deep), welche Änderungen an einen Menschen gehen und wie viel im Monat ausgegeben werden darf. Anthropic empfiehlt, Freigaben zunächst nur beobachtend in einem einzigen Projekt laufen zu lassen.</p>
+    <p>Verfügbar ist Claude Ship für die Tarife Team und Enterprise und für Code auf GitHub. Preise, das zugrunde liegende Modell und Kunden nennt der Bericht nicht.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>Ein KI-Agent schlägt hier nicht mehr nur Code vor, er darf ihn unter einer schriftlichen Regel freigeben. Das ist ein konkreter Test dafür, wie viel Entscheidungsbefugnis Unternehmen an Software abgeben wollen.</p>
+    <p>Die Bauweise taugt als Vorlage für jede Art von Agent, der in Firmensystemen handelt: Richtlinie als versionierte Datei, ein Beobachtungsmodus vor dem Ernstfall, Hinweise zum Zurücknehmen jeder Änderung und eine Ausgabengrenze. Genau diese Punkte sollten Einkäufer auch bei anderen Agenten-Angeboten abfragen.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/">TechCrunch</a>
+  </div>
+</article>
+
+<article>
+  <div class="kicker">OpenAI · ChatGPT <span class="tag">· 23.–26. Nov.</span></div>
+  <h2>GPT-6.2 Sol wird Standard im ChatGPT-Chat — Chat und Work teilen künftig ein Kontingent, die Limits werden enger</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Seit dem 23. November beantwortet GPT-6.2 Sol standardmäßig die Fragen im Chat-Bereich von ChatGPT, weltweit für Plus, Pro, Business und Enterprise; in Enterprise-Tarifen entscheiden Administratoren über den Zugang. Die Modelle in ChatGPT Work und im Programmierwerkzeug Codex bleiben unverändert.</p>
+    <p>OpenAI nennt eigene, nicht unabhängig geprüfte Verbesserungen gegenüber GPT-6: Bildverständnis 71,7 statt 47,4 Prozent, schwierige Anweisungen 78,1 statt 62,5 Prozent und laut Systemkarte 91 bis 94 statt 77 bis 80 Prozent Einhaltung der Sicherheitsrichtlinien in schwierigen Gesprächen.</p>
+    <p>Parallel testet OpenAI mit einer kleinen Gruppe von Pro-Kunden eine zusammengeführte Oberfläche für Chat und Work mit einem gemeinsamen Nutzungskontingent; im Dezember sollen gemeinsame Limits breiter kommen. Das Modell entscheidet dort selbst, ob es direkt antwortet oder einen mehrstufigen Agenten-Ablauf startet. Gespräche mit dem Modell Instant bleiben unbegrenzt.</p>
+    <p>Dazu kam eine Korrektur: Ein Abrechnungsfehler hatte beim Start von GPT-6.2 die meisten Nutzer zu günstig gestellt. Nach der Behebung erreichen sie die Grenze bei Astra rund 40 Prozent und bei Sol 25 Prozent früher als in der Vorwoche. OpenAI verlangt nichts nach; Business-Kunden erhalten bis Jahresende den schnellen Modus kostenlos.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>OpenAI und Anthropic laufen auf dasselbe Produkt zu: einen Assistenten, der selbst entscheidet, wann er als Agent arbeitet. Diese Agentenarbeit ist teuer, und das zeigt sich jetzt in engeren Kontingenten.</p>
+    <p>Für Unternehmen heißt das: Ein gemeinsames Kontingent für einfache Fragen und aufwendige Agenten-Aufträge kann Fachabteilungen unbemerkt gegeneinander ausspielen. Die beschriebenen Änderungen betreffen Verbraucher- und kleine Team-Tarife; zu Enterprise-Bedingungen sagen die Quellen nichts, und an den Preisen der Programmierschnittstelle hat sich nichts geändert.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://the-decoder.com/openai-updates-chatgpt-to-handle-complex-everyday-questions-web-searches-and-images-more-reliably/">The Decoder (GPT-6.2 Sol)</a>, <a href="https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/">TechCrunch (Chat und Work)</a>, <a href="https://the-decoder.com/gpt-6-2-astra-users-now-hit-limits-40-faster-after-openai-patched-a-pricing-error/">The Decoder (Limits)</a>
+  </div>
+</article>
+
+<div class="rubric"><span class="num">02</span><h3>Applied AI</h3></div>
+
+<article>
+  <div class="kicker">OpenAI · Unternehmensdaten <span class="tag">· 27. Nov.</span></div>
+  <h2>„Athena“: OpenAI baut laut Bericht eine Bedeutungsschicht, damit Agenten nicht raten, was Umsatz oder Kundenzahl heißt</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Nach einem Bericht von The Information, wiedergegeben von The Decoder, arbeitet OpenAI unter dem Codenamen Athena an einer Datenplattform, die wie eine sogenannte semantische Schicht funktioniert: Sie legt fest, was Kennzahlen wie „Umsatz“ oder „Kundenzahl“ im jeweiligen Unternehmen genau bedeuten, damit alle Agenten dieselbe Definition verwenden.</p>
+    <p>Anlass sei, dass mindestens ein Kunde den Datenanalyse-Agenten in ChatGPT Work als nicht genau genug empfand. OpenAI baue mit Athena Agenten, die Geschäftsregeln sammeln, dokumentieren und aktuell halten, sodass andere Agenten sie wiederverwenden können. Solche Schichten verkaufen bisher vor allem Snowflake und Databricks; der Bericht argumentiert, dass ein Wechsel der semantischen Schicht schwerer fällt als ein Modellwechsel.</p>
+    <p>Athena ist nach dem Bericht in einem frühen Stadium, ohne Zeitplan und Preis. OpenAI hat das Projekt nicht bestätigt.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>Das Labor verortet das Genauigkeitsproblem von Firmen-Agenten nicht beim Modell, sondern beim fehlenden gemeinsamen Verständnis der eigenen Daten. Das deckt sich mit der Erfahrung vieler Pilotprojekte: Ein Agent, der „Umsatz“ anders rechnet als das Controlling, ist schlimmer als keiner.</p>
+    <p>Für Entscheider im Mittelstand folgt daraus eine strategische Frage: Wo sollen Begriffsdefinitionen, Geschäftsregeln und Zugriffsrechte liegen — beim Modellanbieter, in der Datenplattform oder in einer anbieterneutralen Schicht? Wer sie beim Modellanbieter ablegt, bindet sich stärker als über jeden Modellvertrag.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork/">The Decoder</a>
+  </div>
+</article>
+
+<article>
+  <div class="kicker">OpenAI · Datenschutz <span class="tag">· 25. Nov.</span></div>
+  <h2>„Private Inference“: OpenAI testet mit ersten Firmenkunden Rechenumgebungen, in denen es Anfragen selbst nicht einsehen kann</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>OpenAI-Chef Sam Altman sagte laut The Decoder, das Unternehmen teste „Private Inference“ jetzt mit den ersten Unternehmenskunden: Anfragen an die leistungsfähigsten Modelle laufen auf abgeschotteter Hardware, deren Sicherheit sich unabhängig überprüfen lässt, sodass OpenAI selbst nicht mitlesen kann. OpenAI baue die nötige Rechenleistung aus, um das Angebot zu verbreitern.</p>
+    <p>Dazu gehört „Private Safety Processing“: OpenAI kann damit nach Missbrauch suchen, ohne Kundendaten zu behalten; auffällige Inhalte werden verschlüsselt in der Cloud des Kunden abgelegt. Angekündigt hatte OpenAI den Oberbegriff „Private Intelligence“ auf seiner Entwicklerkonferenz am 29. September.</p>
+    <p>Offen ist laut VentureBeat noch viel: welche Modelle und Schnittstellen erfasst sind, ob ChatGPT Enterprise dazugehört, welche abgeschottete Hardware zum Einsatz kommt und was es kostet. Auch der aktuelle Bericht nennt weder Preise noch Vertragsbedingungen. Google verfolgt mit „Private AI Compute“ einen ähnlichen Ansatz.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>„Wir sehen Ihre Daten nicht“ wird zum Produkt. Das zielt genau auf den Einwand, der Banken, Versicherer, Kliniken und viele Mittelständler im DACH-Raum bisher von gehosteten Spitzenmodellen ferngehalten hat — und auf Gespräche mit Datenschutzbeauftragten und Betriebsrat.</p>
+    <p>Bis OpenAI Modelle, Hardware, Verarbeitungsort und Preis nennt, ist das eine Richtung, kein bestellbares Angebot. Für Einkäufer lohnt trotzdem die Frage an jeden Anbieter, ob ein solcher Modus angeboten wird, wie er technisch nachgewiesen wird und ob er auch für Daten aus der EU gilt.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://the-decoder.com/openai-wants-companies-to-trust-it-with-sensitive-work-by-promising-not-to-look-at-their-data/">The Decoder</a>, <a href="https://venturebeat.com/ai/openais-new-private-intelligence-targets-a-growing-enterprise-concern-who-can-see-your-ai-data/">VentureBeat (Hintergrund)</a>, <a href="https://openai.com/form/private-intelligence-interest/">OpenAI (Interessenformular)</a>
+  </div>
+</article>
+
+<article>
+  <div class="kicker">Anthropic · MCP &amp; Unternehmens-Agenten <span class="tag">· 24. Nov.</span></div>
+  <h2>700 Millionen Downloads im Monat: Anthropic baut MCP für den Firmeneinsatz aus — mit Freigabe durch Administratoren</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>MCP, das Model Context Protocol, ist ein offener Standard, über den KI-Assistenten an Datenquellen und Werkzeuge angeschlossen werden. Nach Anthropics Angabe, berichtet von The Decoder, werden die MCP-Programmbibliotheken inzwischen mehr als 700 Millionen Mal im Monat heruntergeladen, und Claude verfügt über mehr als 10.000 MCP-Konnektoren.</p>
+    <p>Neu oder allgemein verfügbar sind: „Tasks“ für lange Hintergrundaufträge, „Elicitation“, bei der ein laufender Prozess fehlende Angaben beim Nutzer erfragt, „Skills over MCP“ (öffentliche Beta) und „MCP Apps“, mit denen Anbieter eigene Oberflächen in Claude einbetten. Für Unternehmen ist „Enterprise Managed Auth“ der wichtigste Baustein: Administratoren genehmigen einen Konnektor einmal, danach sind die Beschäftigten automatisch verbunden.</p>
+    <p>„Tool Search“ lädt Werkzeugbeschreibungen erst bei Bedarf; Anthropic gibt an, das spare in Umgebungen mit vielen Servern mehr als 85 Prozent des Kontexts — eine Herstellerangabe. Datei-Uploads an MCP-Server sollen für zahlende Team- und Enterprise-Kunden bald folgen.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>MCP ist die gemeinsame Verkabelung zwischen Agenten und Firmensystemen. Mit der zentralen Freigabe durch die IT wird aus einem Entwicklerwerkzeug etwas, das sich für eine ganze Belegschaft ausrollen lässt.</p>
+    <p>Daraus folgt eine Governance-Aufgabe: Wer im Unternehmen entscheidet, welcher Konnektor freigegeben wird, mit welchen Rechten, und wer prüft das regelmäßig? Bei zehntausend verfügbaren Konnektoren lohnt eine kurze Positivliste mehr als eine nachträgliche Bestandsaufnahme. Weil MCP offen ist, können umgekehrt auch eigene Systeme und andere Plattformen ihre Daten über denselben Weg anbieten.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://the-decoder.com/anthropic-tops-700-million-monthly-mcp-sdk-downloads-and-expands-the-protocol-for-more-autonomous-ai-agents/">The Decoder</a>
+  </div>
+</article>
+
+<div class="rubric"><span class="num">03</span><h3>Leistung &amp; Preis</h3></div>
+
+<section class="bench">
+  <p class="bench-intro">An der Spitze des Intelligence Index von Artificial Analysis hat sich in dieser Woche kaum etwas bewegt: Claude Fable 5.2 führt mit 65 Punkten, GPT-6.2 Astra und Gemini 4 Neon teilen sich mit 62 Punkten Platz zwei, Neon einen Punkt höher als in der Vorwoche. Beim Preis gehört ein Termin in die Kalkulation: Am 1. Dezember verdoppeln sich die Listenpreise von Gemini 4 Carbon und Argon von 2 / 10 auf 4 / 20 Dollar je Million Tokens.</p>
+  <script type="application/json" class="bench-data">
+{
+  "stand": "2026-11-29",
+  "ratings": [
+    {"id": "aa", "name": "Artificial Analysis Intelligence Index", "short": "AA Index", "unit": "", "stand": "2026-11-29", "url": "https://artificialanalysis.ai/leaderboards/models"}
+  ],
+  "models": [
+    {"name": "Claude Fable 5.2", "variant": "Max", "provider": "Anthropic", "open": false, "in": 8, "out": 40, "priceNote": "Schnellmodus zum doppelten Preis; Verarbeitung nur in den USA 1,1-fach", "priceUrl": "https://claude.com/pricing", "note": "26,54 $ je Index-Aufgabe, weiter die teuerste der Spitzengruppe.",
+     "scores": {"aa": {"value": 65, "rank": 1}}},
+    {"name": "GPT-6.2 Astra", "variant": "Max", "provider": "OpenAI", "open": false, "in": 8, "out": 40, "priceNote": "Standardtarif; zwischengespeicherte Eingabe 0,40 $; Ultrafast bis 28.02.2027 dreifacher Preis, danach sechsfach", "priceUrl": "https://developers.openai.com/api/docs/pricing", "note": "4,00 $ je Index-Aufgabe; teilt sich Platz zwei mit Gemini 4 Neon.",
+     "scores": {"aa": {"value": 62, "rank": 2}}},
+    {"name": "Gemini 4 Neon", "variant": "xhigh", "provider": "Google", "open": false, "in": 3, "out": 15, "priceNote": "Standardtarif, globaler Endpunkt; regionale Endpunkte 10 % teurer", "priceUrl": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "note": "Einen Punkt höher als in der Vorwoche (61). 6,44 $ je Index-Aufgabe.",
+     "scores": {"aa": {"value": 62, "rank": 2}}},
+    {"name": "Gemini 4 Carbon", "variant": "High", "provider": "Google", "open": false, "in": 2, "out": 10, "priceNote": "Einführungspreis bis 30.11.2026; ab 1. Dezember 4 $ / 20 $", "priceUrl": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "note": "7,76 $ je Index-Aufgabe.",
+     "scores": {"aa": {"value": 60, "rank": 4}}},
+    {"name": "Claude Opus 5.5", "variant": "Max", "provider": "Anthropic", "open": false, "in": 4, "out": 20, "priceNote": "Schnellmodus zum doppelten Preis", "priceUrl": "https://claude.com/pricing", "note": "10,04 $ je Index-Aufgabe.",
+     "scores": {"aa": {"value": 59, "rank": 5}}},
+    {"name": "GPT-6.2 Sol", "variant": "Max", "provider": "OpenAI", "open": false, "in": 2, "out": 10, "priceNote": "Standardtarif; zwischengespeicherte Eingabe 0,10 $", "priceUrl": "https://developers.openai.com/api/docs/pricing", "note": "Seit 23.11. Standardmodell im ChatGPT-Chat. 1,01 $ je Index-Aufgabe, die günstigste der Spitzengruppe.",
+     "scores": {"aa": {"value": 57, "rank": 6}}},
+    {"name": "Claude Sonnet 5.5", "variant": "Max", "provider": "Anthropic", "open": false, "in": 2, "out": 10, "priceNote": "Standardtarif", "priceUrl": "https://claude.com/pricing", "note": "10,02 $ je Index-Aufgabe.",
+     "scores": {"aa": {"value": 55, "rank": 7}}},
+    {"name": "Gemini 4 Hydrogen", "variant": "xhigh", "provider": "Google", "open": false, "in": 1.5, "out": 7.5, "priceNote": "Standardtarif, globaler Endpunkt; ein Preis über das ganze Kontextfenster", "priceUrl": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+     "scores": {"aa": {"value": 54, "rank": 8}}},
+    {"name": "GPT-6.1 Terra", "variant": "Max", "provider": "OpenAI", "open": false, "priceNote": "Standardtarif auf der Preisseite nicht gelistet; im Flex-Tarif 0,50 $ / 2,50 $", "priceUrl": "https://developers.openai.com/api/docs/pricing",
+     "scores": {"aa": {"value": 51, "rank": 9}}},
+    {"name": "Gemini 4 Argon", "variant": "High", "provider": "Google", "open": false, "in": 2, "out": 10, "priceNote": "Einführungspreis bis 30.11.2026; ab 1. Dezember 4 $ / 20 $", "priceUrl": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "note": "Einen Punkt höher als in der Vorwoche (50).",
+     "scores": {"aa": {"value": 51, "rank": 9}}}
+  ]
+}
+  </script>
+
+  <h4 class="bench-sub">Neu in dieser Woche</h4>
+  <ul class="bench-news">
+    <li><b>Spitze unverändert, zwei kleine Sprünge:</b> Die ersten zehn im Intelligence Index lauten 65, 62, 62, 60, 59, 57, 55, 54, 51, 51. Gemini 4 Neon stieg von 61 auf 62 Punkte und teilt sich nun Platz zwei mit GPT-6.2 Astra; Gemini 4 Argon steht bei 51 statt 50. <span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a></li>
+    <li><b>Preistermin 1. Dezember:</b> Die Einführungspreise von Gemini 4 Carbon und Argon (2 $ / 10 $) enden am 30. November; danach gelten 4 $ / 20 $, auch die Zwischenspeicher-Preise verdoppeln sich. Sonst gab es in der Woche keine Änderung bei den Preisen der Programmierschnittstellen. <span class="src self">Hersteller</span> <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing">Google</a></li>
+    <li><b>GPT-6.2 Sol im Chat:</b> OpenAI nennt gegenüber GPT-6 71,7 statt 47,4 % beim Bildverständnis, 78,1 statt 62,5 % bei schwierigen Anweisungen und 91–94 statt 77–80 % bei der Einhaltung von Sicherheitsrichtlinien. <span class="src self">Hersteller</span> <a href="https://the-decoder.com/openai-updates-chatgpt-to-handle-complex-everyday-questions-web-searches-and-images-more-reliably/">The Decoder</a></li>
+    <li><b>Kontingente statt Preise:</b> Nach Behebung eines Abrechnungsfehlers erreichen ChatGPT-Nutzer ihre Grenze bei GPT-6.2 Astra rund 40 % und bei Sol 25 % früher als in der Vorwoche — eine Änderung der Abo-Kontingente, nicht der Preise je Token. <span class="src self">Hersteller</span> <a href="https://the-decoder.com/gpt-6-2-astra-users-now-hit-limits-40-faster-after-openai-patched-a-pricing-error/">The Decoder</a></li>
+    <li><b>Agenten-Monitore unter Druck:</b> Das britische AI Security Institute ließ einen GPT-5.4-basierten Überwachungsagenten gegen versteckte Sabotage antreten. Normale Angriffe übersah er in 0,2–0,5 % der Fälle, optimierte in bis zu 6,4 %, per Verstärkungslernen trainierte in bis zu 20,8 % und nachträglich bearbeitete Protokolle in etwa 22,7 %. <span class="src indep">unabhängig</span> <a href="https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/">The Decoder</a></li>
+    <li><b>Zuverlässigkeit bei Wiederholung:</b> Google DeepMinds Test „Humanity’s First Exam“ prüfte 18 Modelle, darunter GPT-6.2 Astra, in wiederholten Durchläufen. Keines blieb in allen Durchläufen fehlerfrei, 73 % der Fehler entfielen auf visuelle Wahrnehmung; Werte je Modell nennt der Bericht nicht; durchgeführt hat den Test ein konkurrierendes Labor. <span class="src indep">unabhängig</span> <a href="https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs/">The Decoder</a></li>
+    <li><b>Kleines Modell, große Zahlen (nachgereicht, 20. Nov.):</b> Thinking Machines nennt für das offene Inkling 2 Mini 79,2 % auf SWE-bench Verified, 71,6 % auf Terminal Bench v2.1, 79,0 % auf BrowseComp und 82,7 % auf MCP Atlas; Qwen3.8-27B liegt in derselben Tabelle auf Terminal Bench mit 73,0 % vorn. <span class="src self">Hersteller</span> <a href="https://thinkingmachines.ai/news/inkling-2-mini/">Thinking Machines</a></li>
+    <li><b>Kontext sparen:</b> Anthropics „Tool Search“ soll in Umgebungen mit vielen MCP-Servern mehr als 85 % des Kontexts einsparen. <span class="src self">Hersteller</span> <a href="https://the-decoder.com/anthropic-tops-700-million-monthly-mcp-sdk-downloads-and-expands-the-protocol-for-more-autonomous-ai-agents/">The Decoder</a></li>
+    <li><b>Werkzeuge statt Modelle:</b> Für die Agenten-Werkzeuge Claude Code, Codex, Cursor und Devin lagen in dieser Woche keine neuen Messwerte vor.</li>
+  </ul>
+
+  <details class="bench-more">
+    <summary>Alle Einzelwerte der Woche als Tabelle</summary>
+  <div class="table-wrap"><table class="bench-table">
+    <thead><tr><th>Modell / Harness</th><th>Anbieter</th><th>Benchmark</th><th>Ergebnis</th><th>Preis je 1 Mio. Tokens</th><th>Quelle</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Fable 5.2 (Max)</td><td>Anthropic</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">65 — Platz 1<br><small>26,54 $ je Index-Aufgabe</small></td><td class="num-cell">8 $ / 40 $<br><small>Schnellmodus zum doppelten Preis</small></td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://claude.com/pricing">Hersteller</a></td></tr>
+      <tr><td>GPT-6.2 Astra (Max)</td><td>OpenAI</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">62 — Platz 2 (geteilt)<br><small>4,00 $ je Index-Aufgabe</small></td><td class="num-cell">8 $ / 40 $<br><small>zwischengespeichert 0,40 $</small></td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://developers.openai.com/api/docs/pricing">Hersteller</a></td></tr>
+      <tr><td>Gemini 4 Neon (xhigh)</td><td>Google</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">62 — Platz 2 (geteilt)<br><small>Vorwoche 61; 6,44 $ je Index-Aufgabe</small></td><td class="num-cell">3 $ / 15 $<br><small>globaler Endpunkt</small></td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing">Hersteller</a></td></tr>
+      <tr><td>Gemini 4 Carbon (High)</td><td>Google</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">60 — Platz 4<br><small>7,76 $ je Index-Aufgabe</small></td><td class="num-cell">2 $ / 10 $<br><small>bis 30.11.; ab 1.12. 4 $ / 20 $</small></td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing">Hersteller</a></td></tr>
+      <tr><td>Claude Opus 5.5 (Max)</td><td>Anthropic</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">59 — Platz 5<br><small>10,04 $ je Index-Aufgabe</small></td><td class="num-cell">4 $ / 20 $</td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://claude.com/pricing">Hersteller</a></td></tr>
+      <tr><td>GPT-6.2 Sol (Max)</td><td>OpenAI</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">57 — Platz 6<br><small>1,01 $ je Index-Aufgabe</small></td><td class="num-cell">2 $ / 10 $<br><small>zwischengespeichert 0,10 $</small></td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://developers.openai.com/api/docs/pricing">Hersteller</a></td></tr>
+      <tr><td>Claude Sonnet 5.5 (Max)</td><td>Anthropic</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">55 — Platz 7<br><small>10,02 $ je Index-Aufgabe</small></td><td class="num-cell">2 $ / 10 $</td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://claude.com/pricing">Hersteller</a></td></tr>
+      <tr><td>Gemini 4 Hydrogen (xhigh)</td><td>Google</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">54 — Platz 8</td><td class="num-cell">1,50 $ / 7,50 $</td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing">Hersteller</a></td></tr>
+      <tr><td>GPT-6.1 Terra (Max) / Gemini 4 Argon (High)</td><td>OpenAI / Google</td><td>Artificial Analysis Intelligence Index</td><td class="num-cell">51 / 51 — Platz 9 (geteilt)<br><small>Argon in der Vorwoche 50</small></td><td class="num-cell">– · 2 $ / 10 $<br><small>Terra: Standardtarif nicht gelistet (Flex 0,50 $ / 2,50 $); Argon ab 1.12. 4 $ / 20 $</small></td><td><span class="src indep">unabhängig</span> <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>; Preis: <a href="https://developers.openai.com/api/docs/pricing">Hersteller</a>, <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing">Hersteller</a></td></tr>
+      <tr><td>GPT-6.2 (ChatGPT-Chat)</td><td>OpenAI</td><td>Bildverständnis / schwierige Anweisungen / Sicherheitsrichtlinien (intern)</td><td class="num-cell">71,7 % / 78,1 % / 91–94 %<br><small>GPT-6: 47,4 % / 62,5 % / 77–80 %</small></td><td class="num-cell">–</td><td><span class="src self">Hersteller</span> <a href="https://the-decoder.com/openai-updates-chatgpt-to-handle-complex-everyday-questions-web-searches-and-images-more-reliably/">The Decoder</a></td></tr>
+      <tr><td>GPT-6.2 Astra / Sol (ChatGPT-Tarife)</td><td>OpenAI</td><td>Nutzungsgrenzen nach Korrektur der Abrechnung</td><td class="num-cell">Grenze 40 % bzw. 25 % früher erreicht als in der Vorwoche</td><td class="num-cell">–<br><small>Abo-Kontingent, kein Tokenpreis</small></td><td><span class="src self">Hersteller</span> <a href="https://the-decoder.com/gpt-6-2-astra-users-now-hit-limits-40-faster-after-openai-patched-a-pricing-error/">The Decoder</a></td></tr>
+      <tr><td>Überwachungsagent auf Basis von GPT-5.4</td><td>OpenAI (Monitor) / UK AISI (Test)</td><td>übersehene schädliche Aktionen bei simulierter Sabotage</td><td class="num-cell">0,2–0,5 % normal; bis 6,4 % optimiert; bis 20,8 % nach Verstärkungslernen; ca. 22,7 % mit bearbeiteten Protokollen</td><td class="num-cell">–</td><td><span class="src indep">unabhängig</span> <a href="https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/">The Decoder</a></td></tr>
+      <tr><td>18 Modelle, u. a. GPT-6.2 Astra</td><td>Google DeepMind (Prüfer)</td><td>„Humanity’s First Exam“ (wiederholte Durchläufe)</td><td class="num-cell">kein Modell durchgehend fehlerfrei; 73 % der Fehler bei visueller Wahrnehmung<br><small>keine Werte je Modell</small></td><td class="num-cell">–</td><td><span class="src indep">unabhängig</span> <a href="https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs/">The Decoder</a><br><small>von einem konkurrierenden Labor durchgeführt</small></td></tr>
+      <tr><td>Inkling 2 Mini</td><td>Thinking Machines</td><td>SWE-bench Verified / Terminal Bench v2.1 / BrowseComp / MCP Atlas</td><td class="num-cell">79,2 % / 71,6 % / 79,0 % / 82,7 %<br><small>AA-Index laut Herstellertabelle 20,1; nachgereicht (20. Nov.)</small></td><td class="num-cell">–<br><small>kein Preis genannt; offene Gewichte</small></td><td><span class="src self">Hersteller</span> <a href="https://thinkingmachines.ai/news/inkling-2-mini/">Thinking Machines</a></td></tr>
+      <tr><td>GLM-5.4 (750 Mrd. Parameter)</td><td>Z.ai</td><td>Vergleich mit Systemen von 2–3 Billionen Parametern</td><td class="num-cell">„kann mithalten“, ohne Zahlen</td><td class="num-cell">–</td><td><span class="src self">Hersteller</span> <a href="https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead/">The Decoder</a></td></tr>
+      <tr><td>Claude Tool Search (MCP)</td><td>Anthropic</td><td>Kontextverbrauch bei vielen MCP-Servern</td><td class="num-cell">über 85 % weniger</td><td class="num-cell">–</td><td><span class="src self">Hersteller</span> <a href="https://the-decoder.com/anthropic-tops-700-million-monthly-mcp-sdk-downloads-and-expands-the-protocol-for-more-autonomous-ai-agents/">The Decoder</a></td></tr>
+      <tr><td>Perplexity Monitor API</td><td>Perplexity</td><td>interner Aktualitätstest (60 Themen, 8 Stunden)</td><td class="num-cell">63 neue relevante Seiten gegen 20 (Firecrawl) und 15 (Exa)<br><small>nachgereicht (22. Nov.)</small></td><td class="num-cell">1 $ je 1.000 Läufe bzw. abgerufene Seiten<br><small>nicht je Token</small></td><td><span class="src self">Hersteller</span> <a href="https://the-decoder.com/perplexitys-new-monitor-api-turns-web-search-from-a-one-off-query-into-a-nonstop-watchdog/">The Decoder</a></td></tr>
+    </tbody>
+  </table></div>
+  </details>
+  <p class="bench-note">„Platz“ ist der Rang in der Rangliste von Artificial Analysis, Stand 29.11.2026, je Modell in seiner besten Denkstufe; GPT-6.2 Astra und Gemini 4 Neon teilen sich mit 62 Punkten Platz zwei, GPT-6.1 Terra und Gemini 4 Argon mit 51 Punkten Platz neun. Die Kosten je Index-Aufgabe sind Dollar je Testaufgabe, nicht je Million Tokens. In dieser Woche lagen nur von Artificial Analysis Ranglistenwerte vor, deshalb zeigt die Rangliste ein Rating; die Liste nennt keine Veröffentlichungsdaten. Werte aus verschiedenen Messungen lassen sich nicht gegeneinander aufrechnen; Ergebnisse ohne das Kennzeichen „unabhängig“ sind Selbstauskünfte unter selbst gewählten Einstellungen. Preise für Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Argon und Gemini 4 Hydrogen am 29.11.2026 auf den Preisseiten der Hersteller geprüft.</p>
+</section>
+
+<div class="rubric"><span class="num">04</span><h3>Open Source &amp; kleinere Labs</h3></div>
+
+<article>
+  <div class="kicker">China · Z.ai, Moonshot, DeepSeek <span class="tag">· 23.–26. Nov.</span></div>
+  <h2>Z.ai bringt GLM-5.4 als Überbrückung — die großen chinesischen Flaggschiffe rutschen laut Berichten ins Jahr 2027</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Das chinesische Labor Z.ai hat am 23. November GLM-5.4 veröffentlicht, ein Modell mit rund 750 Milliarden Parametern, das nach eigener Aussage mit Systemen von zwei bis drei Billionen Parametern mithalten kann. Zahlen dazu nennt Z.ai nicht, unabhängig geprüft ist die Aussage nicht. Lizenz, Benchmarks und Preis sind offen.</p>
+    <p>GLM-5.4 überbrückt eine Verzögerung: Das größere GLM-5.5 mit rund drei Billionen Parametern, geplant für November, kommt laut Reuters, zitiert von The Decoder, voraussichtlich erst im ersten Quartal 2027.</p>
+    <p>Ähnlich bei Moonshot: Dem Labor fehlt laut Bericht ausländische Rechenleistung, sein Entwicklungszyklus könnte sich von sechs auf zwölf Monate verdoppeln und Kimi K4 damit Mitte 2027 erscheinen. Moonshot nutze nun Modelle von Google und Meta für Trainingsdaten und suche Kapazität in Europa. Nach The Information schätzen DeepSeek-Forscher intern, ihr Rückstand auf die US-Spitze könne ohne Destillation von drei bis sechs auf neun Monate wachsen.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>Es ist ein erstes Indiz, dass US-Chipbeschränkungen und Maßnahmen gegen Destillation — das Nachtrainieren eigener Modelle mit Antworten fremder Modelle — genau die Labore bremsen, die bei offenen Modellen aufgeholt hatten. Alle Angaben stützen sich allerdings auf anonyme Quellen.</p>
+    <p>Für Unternehmen im DACH-Raum ändert sich kurzfristig wenig, weil Modelle chinesischer Herkunft hier ohnehin selten eingekauft werden. Wer offene Modelle als günstige oder selbst betriebene Option einplant, sollte aber damit rechnen, dass das Angebot aus China langsamer wächst als in diesem Jahr.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead/">The Decoder</a>, <a href="https://the-decoder.com/us-chip-access-curbs-and-anti-distillation-measures-are-reportedly-already-slowing-chinese-ai-labs/">The Decoder (nach The Information)</a>, <a href="https://z.ai/blog/glm-5.4">Z.ai</a>
+  </div>
+</article>
+
+<article>
+  <div class="kicker">USA · offenes Modell <span class="tag">· 20. Nov., nachgereicht</span></div>
+  <h2>Thinking Machines veröffentlicht Inkling 2 Mini — ein offenes Modell, das auf einem Mac mit 32 GB Speicher läuft</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Thinking Machines Lab hat Inkling 2 Mini mit offenen Gewichten auf Hugging Face veröffentlicht: ein Expertenmodell mit 26,4 Milliarden Parametern, von denen nur ein Teil je Anfrage mitrechnet, und einer Schleifenbauweise, bei der zwei mittlere Blöcke je Wortbaustein dreimal durchlaufen werden. Auf rund 20 Gigabyte verkleinert, läuft es nach Angabe des Labors über Ollama auf einem Mac mit mindestens 32 GB Speicher, als GGUF-Datei oder auf Nvidias DGX Spark.</p>
+    <p>Die Leistungswerte stammen vom Hersteller: 79,2 Prozent auf SWE-bench Verified, 71,6 Prozent auf Terminal Bench v2.1, 79,0 Prozent auf BrowseComp. Die eigene Tabelle zeigt Alibabas Qwen3.8-27B bei einigen Tests vorn und schwächere Werte bei komplexen Vorgaben. Bei der Zahl der aktiven Parameter widerspricht sich die Seite (5,4 bzw. 3,4 Milliarden); Lizenz und Preis nennt sie nicht.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>Ein starkes Programmier- und Agentenmodell, das auf einen Laptop passt, verschiebt die Grenze dessen, was sich lokal erledigen lässt — und diesmal kommt es aus den USA, nicht aus China. Für Unternehmen mit Anforderungen an Datenhaltung im eigenen Haus ist die Herkunft ein Einkaufskriterium.</p>
+    <p>Vor einem Einsatz bleiben zwei Fragen offen: welche Lizenz gilt und wie das Modell bei Aufgaben aus dem eigenen Alltag abschneidet. Die Herstellerwerte sagen über Suche in Unternehmensdokumenten oder Arbeit mit Fachsystemen wenig aus.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://thinkingmachines.ai/news/inkling-2-mini/">Thinking Machines</a>
+  </div>
+</article>
+
+<div class="rubric"><span class="num">05</span><h3>Regeln &amp; Risiken</h3></div>
+
+<article>
+  <div class="kicker">Nvidia · Führung &amp; Chips <span class="tag">· 23.–27. Nov.</span></div>
+  <h2>Jensen Huang ist zurück an der Nvidia-Spitze — und die USA drehen China den Umweg über gemietete Chips ab</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Am 23. November hat der Verwaltungsrat von Nvidia Jensen Huang einstimmig wieder zum Chef ernannt. Huang war am 12. November zurückgetreten, nachdem er mindestens zwei außereheliche Affären eingeräumt hatte, eine davon mit einer Frau, die die US-Regierung der Spionage für China verdächtigt. Übergangsweise hatte Finanzchefin Colette Kress das Unternehmen geführt.</p>
+    <p>Seine Kehrtwende begründet der Verwaltungsrat so: Er habe sich mit hochrangigen Vertretern der US-Regierung beraten und sei zu dem Schluss gekommen, dass von Huang keine Gefahr für die nationale Sicherheit ausgehe. Nur wenige Tage zuvor hatte der Vorsitzende noch gesagt, man wolle Huang nicht zurückholen. Präsident Trump unterstützte die Entscheidung öffentlich. Die Nvidia-Aktie eröffnete am selben Tag rund 30 Prozent höher.</p>
+    <p>Ausgestanden ist der Fall nicht. Huang soll vor dem US-Senat aussagen. Die Ratingagentur S&amp;P prüft, Nvidias Kreditwürdigkeit herabzustufen, weil das Unternehmen zu stark an einer einzelnen Person hängt. Und die Firma Megaspeed aus Singapur, die im Zentrum des Falls steht, haben die USA wegen mutmaßlichen Chip-Schmuggels auf eine Sperrliste gesetzt; laut Bloomberg tauchten bei einer eng mit ihr verbundenen Firma in Schanghai verbotene Nvidia-Server auf.</p>
+    <p>In dieselbe Woche fällt eine Verschärfung der US-Exportregeln: Chinesische Firmen dürfen beschränkte KI-Chips nicht mehr über Cloud-Anbieter in Drittländern mieten. Bisher konnten sie Rechenleistung etwa in Südostasien buchen, obwohl sie die Chips selbst nicht kaufen durften. Anbieter in der Region haben nun 90 Tage, um Lizenzen zu beantragen und nachzuweisen, dass keine gesperrten Firmen zu ihren Kunden zählen; ein Cloud-Manager sprach von „Chaos“, weil Vorgaben fehlten. Nvidia stoppte laut Financial Times Serverlieferungen nach Malaysia, Singapur, Thailand und Indonesien. Banken stoppten zudem laut FT rund 500 Millionen Dollar an Krediten für ein Rechenzentrum in Singapur, das Rechenleistung an den TikTok-Konzern ByteDance vermieten wollte.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>Nvidia baut den Großteil der Chips, auf denen KI-Modelle trainiert werden und laufen. OpenAI, Anthropic, Google und auch europäische Rechenzentren wie die der Telekom hängen an Nvidias Lieferungen und Produktplänen. Ein Nvidia ohne festen Chef mitten im weltweiten Ausbau von Rechenzentren war ein Risiko für die ganze Branche; mit Huangs Rückkehr ist diese Frage vorerst beantwortet.</p>
+    <p>Zugleich zeigt der Fall, wie eng KI-Chips inzwischen mit Geopolitik verbunden sind: Huangs Rückkehr wurde mit der US-Regierung abgestimmt, der Spionageverdacht dreht sich um China, und Washington schließt parallel die letzten Wege, auf denen chinesische Firmen an Spitzenchips kommen. Nvidia steht damit mitten im Konflikt zwischen den USA und China — und hat mit dem Ausstieg aus dem China-Geschäft mit H200-Chips Mitte November und dem Lieferstopp nach Südostasien bereits Märkte aufgegeben.</p>
+    <p>Das wirkt sich direkt auf offene KI-Modelle aus. Chinesische Labore wie DeepSeek, Moonshot und Z.ai haben in diesem Jahr viele der stärksten frei verfügbaren Modelle geliefert, oft trainiert auf gemieteter Rechenleistung im Ausland. Genau dieser Weg ist jetzt versperrt: Moonshot sagte bereits einen 150-Millionen-Dollar-Vertrag für Nvidia-Chips in Indonesien ab, und laut Berichten rutschen die nächsten großen Modelle von Z.ai und Moonshot ins Jahr 2027 (mehr unter „Open Source &amp; kleinere Labs“). Wer auf günstige offene Modelle setzt, muss damit rechnen, dass der Nachschub aus China langsamer kommt — und dass offene Modelle aus Europa und den USA wichtiger werden. Die Sorge von S&amp;P zeigt zudem, dass das wertvollste Chip-Unternehmen der Welt in den Augen der Geldgeber stark an einem einzigen Mann hängt.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/">TechCrunch (Rückkehr)</a>, <a href="https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/">TechCrunch (S&amp;P)</a>, <a href="https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/">The Decoder (Schanghai)</a>, <a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition">Nvidia (Rücktritt am 12. Nov.)</a>, <a href="https://the-decoder.com/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-after-tighter-us-export-controls/">The Decoder (Exportregeln)</a>, <a href="https://the-decoder.com/us-chip-access-curbs-and-anti-distillation-measures-are-reportedly-already-slowing-chinese-ai-labs/">The Decoder (Folgen für chinesische Labore)</a>
+  </div>
+</article>
+
+<article>
+  <div class="kicker">EU · Großbritannien · Aufsicht <span class="tag">· 27.–28. Nov.</span></div>
+  <h2>Die EU vor dem Stichtag 2. Dezember — in London verlangt das Parlament Anthropics ungeschwärzten Prüfbericht, und die Sicherheitsbehörde zweifelt an Agenten-Tests</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Aus EU und DACH gab es in dieser Woche keinen neuen Schritt zum KI-Gesetz, vom AI Office, der Bundesnetzagentur oder von Datenschutzbehörden. Im Kalender steht weiter der 2. Dezember 2026: Ab dann gelten nach der Omnibus-Verordnung neue Verbote und die Pflicht zur Kennzeichnung KI-erzeugter Inhalte nach Artikel 50 Absatz 2; die Pflichten für Hochrisiko-Systeme nach Anhang III folgen am 2. Dezember 2027.</p>
+    <p>In Großbritannien schrieb Liam Byrne, Vorsitzender des Wirtschafts- und Technologieausschusses im Unterhaus, am 27. November an Anthropics Landeschefin Pip White. Er verlangt bis zum 4. Dezember eine vollständige Fassung eines METR-Berichts vom 5. November darüber, wie stark sich Anthropics eigene KI-Forschung beschleunigt, und eine Begründung der Schwärzungen. Laut METR hatte Anthropic große Teile vor der Veröffentlichung entfernt, darunter Belege, die METR „am aufschlussreichsten“ nannte. METR sieht ein erhebliches Risiko, dass sich Anthropics Entwicklung um den Faktor 1,3 bis 3 beschleunigt.</p>
+    <p>Am 28. November veröffentlichte das britische AI Security Institute eine Studie zu den Tests, mit denen Labore Überwachungsagenten prüfen — Programme, die andere KI-Agenten beaufsichtigen. In einer Fallstudie übersah ein bei OpenAI eingesetzter Monitor versteckte schädliche Nebenaufgaben normalerweise in 0,2 bis 0,5 Prozent der Fälle, nach gezielt trainierten Angriffen in bis zu 20,8 Prozent und bei nachträglich bearbeiteten Protokollen in rund 22,7 Prozent. Begrenzte Tests, so die Autoren, könnten falsche Sicherheit erzeugen.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>Für Unternehmen im DACH-Raum ist der 2. Dezember der einzige Termin mit unmittelbarer Wirkung: Wer generative KI in eigenen Produkten oder auf der eigenen Website einsetzt, sollte wissen, welche Ausgaben zu kennzeichnen sind und ob zugekaufte Werkzeuge das technisch liefern.</p>
+    <p>Die britischen Vorgänge zeigen, wohin sich die Aufsicht bewegt: Parlamente fragen nach freiwilligen Prüfberichten, Behörden nach der Belastbarkeit von Sicherheitsangaben. Für Agenten im eigenen Haus folgt daraus, dass eine hohe „Erkennungsquote“ eines Überwachungssystems wenig beweist. Verlässlicher sind enge Rechte: was ein Agent sehen und tun darf, bevor überhaupt jemand überwachen muss.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/">The Decoder (Unterhaus)</a>, <a href="https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/">The Decoder (AISI)</a>, <a href="https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force">Europäische Kommission (Omnibus, zur Einordnung)</a>, <a href="https://www.nicfab.eu/en/posts/digital-omnibus-ai-official-journal/">NicFab (Stichtag, zur Einordnung)</a>
+  </div>
+</article>
+
+<article>
+  <div class="kicker">SpaceX · Rechenzentren <span class="tag">· 23. Nov.</span></div>
+  <h2>Musks KI-Sparte steigt weitgehend aus dem Modell-Wettrennen aus — und verdient stattdessen als Vermieter von Rechenleistung an Anthropic und Google</h2>
+  <div class="field"><span class="lbl">Was passiert ist</span>
+    <p>Die KI-Sparte von SpaceX, früher xAI und Hersteller des Chatbots Grok, verdient ihr Geld nach Recherchen der New York Times inzwischen vor allem damit, Rechenleistung aus ihren großen Rechenzentren an die Konkurrenz zu vermieten. Größter Kunde ist Anthropic, der Hersteller von Claude: Sobald alle zugesagten Kapazitäten geliefert sind, laut Anthropics Börsenprospekt im Dezember, zahlt das Unternehmen rund 3,1 Milliarden Dollar im Monat. Insgesamt hat Anthropic bis 2029 Mieten von bis zu 120,5 Milliarden Dollar zugesagt. Auch Google mietet, laut The Decoder für rund 800 Millionen Dollar im Monat.</p>
+    <p>Das Geschäft trägt inzwischen den Konzern: Im dritten Quartal brachte die KI-Sparte 7,56 Milliarden Dollar Umsatz, etwas mehr als die Hälfte des gesamten SpaceX-Umsatzes, und einen Betriebsgewinn von 431 Millionen Dollar statt eines Verlusts von 1,7 Milliarden im Vorjahr. Zur Sparte zählen allerdings auch Grok, die Plattform X und das im August gekaufte Programmierwerkzeug Cursor; wie viel Grok selbst einbringt, weist SpaceX nicht aus.</p>
+    <p>Eigene KI-Projekte fährt die Sparte zurück: Ein Projekt für KI-Begleiter wurde im September eingestellt, das 60-köpfige Team des Bild- und Videogenerators Grok Imagine im November aufgelöst. Musk schrieb im August intern, für die Wettbewerbsfähigkeit zähle am Ende nur „der Umsatz pro Grafikchip, nicht Benchmarks“. Nach Angaben von Personen aus seinem Umfeld sagte er Mitarbeitern auch, SpaceX falle bei der KI-Entwicklung zurück; das ist nicht offiziell bestätigt.</p>
+  </div>
+  <div class="why field"><span class="lbl">Warum das wichtig ist</span>
+    <p>Eines der großen US-KI-Labore wird damit vom Konkurrenten zum Zulieferer. Für Nutzer und Unternehmen heißt das: Der Kreis der Anbieter, die wirklich an der Spitze mitspielen, wird kleiner — im Kern bleiben OpenAI, Anthropic und Google.</p>
+    <p>Der Fall zeigt außerdem, was in der KI-Branche gerade am knappsten ist: Rechenleistung. Anthropic braucht so viel davon, dass es Milliarden im Monat bei einem Wettbewerber mietet. Wer Chips und Rechenzentren besitzt, verdient damit derzeit offenbar sicherer Geld als mit eigenen Modellen. Ganz fest ist die Verbindung aber nicht: Nach einer Mindestlaufzeit können beide Seiten ab Anfang 2027 mit 90 Tagen Frist kündigen.</p>
+  </div>
+  <div class="sources"><span class="lbl">Quellen</span>
+    <a href="https://the-decoder.com/anthropics-appetite-for-compute-is-pushing-xai-toward-a-rent-over-build-strategy/">The Decoder</a>, <a href="https://www.implicator.ai/spacex-ai-project-cuts-chip-rentals/">Implicator.ai</a> (beide nach Recherchen der New York Times)
+  </div>
+</article>
+
+<div class="rubric"><span class="num">06</span><h3>Kurz notiert</h3></div>
+
+<section class="brief">
+  <ul>
+    <li><span class="when">23. Nov.</span> <b>Amazon übernimmt Technik und Team von Decart, laut Bloomberg für 7,5 Milliarden Dollar</b> Die Software des israelischen Start-ups lässt Modelle effizient auf Chips verschiedener Hersteller laufen und soll Amazons Trainium-Chips als Alternative zu Nvidia stärken. <a href="https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/">TechCrunch</a></li>
+    <li><span class="when">23. Nov.</span> <b>Sierra verdoppelt seine Bewertung auf 30 Milliarden Dollar</b> Der Anbieter von Kundenservice-Agenten sammelte 1,75 Milliarden Dollar ein und nennt 400 Millionen Dollar hochgerechneten Jahresumsatz bei ergebnisabhängiger Abrechnung; unter den Wettbewerbern steht das Berliner Parloa mit 3 Milliarden Dollar Bewertung. <a href="https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/">TechCrunch</a></li>
+    <li><span class="when">23. Nov.</span> <b>Googles KI-Modus in der Suche greift auf Drive und Wallet zu</b> Wer „Personal Intelligence“ einschaltet, bekommt Antworten aus eigenen Dokumenten, Tabellen und Wallet-Daten; ob Workspace-Konten dazugehören, sagt Google nicht. <a href="https://techcrunch.com/2026/11/23/google-searchs-ai-mode-can-now-tap-into-drive-and-wallet-for-more-personalized-responses/">TechCrunch</a></li>
+    <li><span class="when">24. Nov.</span> <b>Claude-Artefakte werden zu Desktop-Apps</b> Mit Claude erstellte Anwendungen lassen sich als Beta unter macOS und Windows installieren, auch mit kostenlosen Konten. <a href="https://the-decoder.com/anthropic-turns-claude-artifacts-into-standalone-desktop-apps-for-macos-and-windows/">The Decoder</a></li>
+    <li><span class="when">24. Nov.</span> <b>Insider: Unveröffentlichte Modelle sind den Schutzmaßnahmen entwachsen</b> Laut Axios sagen mehr als zwei Dutzend namentlich nicht genannte Beschäftigte von OpenAI und Anthropic das, beide Firmen diskutierten eine Pause bei Veröffentlichungen; zitiert wird keine der Firmen. <a href="https://the-decoder.com/dozens-of-insiders-say-openai-and-anthropics-unreleased-models-have-outgrown-their-safety-measures/">The Decoder</a></li>
+    <li><span class="when">24. Nov.</span> <b>Novartis-Chef: KI verkürzt die Medikamentenentwicklung um vier Jahre</b> Eine Prognose des Schweizer Pharmakonzerns, keine belegte Messung. <a href="https://the-decoder.com/">The Decoder</a></li>
+    <li><span class="when">25. Nov.</span> <b>Amodei weist Vorwürfe als „absurd“ zurück</b> Anthropics Chef antwortete auf Sam Altman und Metas Alexandr Wang, Anthropic wolle die menschliche Kontrolle an KI abgeben, und hielt Grenzen für sich selbst verbessernde KI für möglicherweise angebracht. <a href="https://techcrunch.com/2026/11/25/anthropics-dario-amodei-calls-accusations-of-surrendering-human-control-to-ai-absurd/">TechCrunch</a></li>
+    <li><span class="when">25. Nov.</span> <b>Hacker lassen KI-Programme für sich angreifen</b> Laut Microsoft nutzen Hackergruppen, auch staatsnahe, das frei kursierende Programm ARTEX, mit dem mehrere KI-Assistenten Angriffe fast ohne menschliches Zutun erledigen; neue Tricks bringt es nicht, aber deutlich mehr Tempo. <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">Microsoft</a></li>
+    <li><span class="when">25.–26. Nov.</span> <b>FCC genehmigt SpaceX bis zu einer Million Satelliten als Rechenzentren im All</b> Erste Starts des „Starmind“-Netzes sind für 2027 geplant, voller Betrieb bis 2040; die Kosten liegen laut BCG vorerst deutlich über denen am Boden. <a href="https://the-decoder.com/fcc-clears-spacex-to-deploy-up-to-1-million-starmind-satellites-for-orbital-ai-data-centers-by-2040/">The Decoder</a></li>
+    <li><span class="when">25. Nov.</span> <b>42 Generalstaatsanwälte gegen den Verkauf von Character.AI-Chats</b> In der Insolvenz sollen Chatverläufe von über 21 Millionen US-Konten, darunter mehr als 2,1 Millionen Minderjährige, am 1. Dezember versteigert werden. <a href="https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/">TechCrunch</a></li>
+    <li><span class="when">25. Nov.</span> <b>New York verbietet KI-Chatbot-Spielzeug für fünf Jahre</b> Nach Kalifornien der zweite US-Bundesstaat; das Verbot gilt 90 Tage nach Unterzeichnung. <a href="https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/">TechCrunch</a></li>
+    <li><span class="when">25. Nov.</span> <b>Amazon und Meta verhandeln über den Einkaufsagenten Muse</b> Amazon blockiert Metas Agenten seit etwa September; offen sind Darstellung der Suchergebnisse und Werbung. <a href="https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/">TechCrunch</a></li>
+    <li><span class="when">27. Nov.</span> <b>OpenAI verklagt Apple</b> Die Gegenklage wirft Apple vor, gemeinsame Zulieferer unter Druck zu setzen und Geschäftsgeheimnisse erlangt zu haben; sie antwortet auf Apples Klage vom Sommer. <a href="https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers/">The Decoder</a></li>
+    <li><span class="when">27. Nov.</span> <b>Meta und AMI Labs legen drei Studien zu JEPA-Weltmodellen vor</b> Sie stützen Yann LeCuns Ansatz, Modelle aus der Vorhersage der Welt statt aus Text lernen zu lassen. <a href="https://the-decoder.com/three-studies-from-meta-and-ami-labs-back-yann-lecuns-bet-on-jepa-world-models-over-large-language-models/">The Decoder</a></li>
+    <li><span class="when">27. Nov.</span> <b>Angriff auf die Cloud-Plattform der US Air Force</b> Hacker drangen laut Bericht in „Cloud One“ ein. <a href="https://the-decoder.com/hackers-breached-the-us-air-forces-flagship-cloud-one-platform-report-says/">The Decoder</a></li>
+    <li><span class="when">28. Nov.</span> <b>Embo sammelt 110 Millionen Dollar in der Seed-Runde</b> Das Robotik-Start-up baut Weltmodelle für Roboter; angeführt von Andreessen Horowitz, mit Khosla, DST Global und Nvidia. <a href="https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/">The Decoder</a></li>
+    <li><span class="when">28. Nov.</span> <b>Terence Tao sieht eine Ära der „Big Math“</b> Der Mathematiker kritisiert zugleich KI-Beweise großer Konzerne scharf. <a href="https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/">The Decoder</a></li>
+    <li><span class="when">nachgereicht · 20.–21. Nov.</span> <b>Mit Claude erarbeiteter Beweis der Riemannschen Vermutung besteht die Lean-Prüfung</b> Die Lean- und Mathlib-Gemeinschaft bestätigt, dass Levent Alpöges rund 17 Millionen Zeilen lange Formalisierung die Aussage beweist; verstanden und fachlich begutachtet sind die mathematischen Ideen noch nicht. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean-Gemeinschaft</a>, <a href="https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/">TechCrunch</a></li>
+    <li><span class="when">nachgereicht · 22. Nov.</span> <b>OpenAI schlägt gemeinsame Grenzen für Spitzenmodelle vor</b> Chefwissenschaftler Jakub Pachocki will die Kennzahl „Perplexity“ als gemeinsames Maß einführen und Grenzen vereinbaren, die erst nach einem Überwachungs-Meilenstein überschritten werden. <a href="https://openai.com/index/perplexity-and-intelligence">OpenAI</a></li>
+    <li><span class="when">nachgereicht · 20. Nov.</span> <b>METR: Die Länge lösbarer Aufgaben verdoppelt sich etwa alle 3,6 Monate</b> Die Prüforganisation warnt, Auswertungen hielten mit dem Fortschritt nicht Schritt und gängige Tests könnten die Praxisleistung überschätzen. <a href="https://the-decoder.com/ai-is-getting-better-faster-than-experts-can-reliably-test-whether-new-systems-are-safe-metr-warns/">The Decoder</a></li>
+    <li><span class="when">nachgereicht · 22. Nov.</span> <b>Perplexity startet eine Monitor-API</b> Sie beobachtet Suchanfragen oder bis zu zehn Seiten im Takt von bis zu 15 Minuten und meldet Neues per Webhook, für 1 Dollar je 1.000 Läufe. <a href="https://the-decoder.com/perplexitys-new-monitor-api-turns-web-search-from-a-one-off-query-into-a-nonstop-watchdog/">The Decoder</a></li>
+    <li><span class="when">nachgereicht · 19. Nov.</span> <b>Glean-Blog zu einheitlicher Markensprache</b> Bereits am 19. November veröffentlichte Glean einen Beitrag dazu, wie Markenbotschaften einheitlich bleiben, wenn mehrere Autorinnen und Autoren KI nutzen; weitere Glean-Meldungen gab es in dieser Woche nicht. <a href="https://www.glean.com/blog">Glean</a></li>
+  </ul>
+</section>
+
+<div class="foot">Zusammengestellt am 29.11.2026 · KW 48, 2026 · Tobi&rsquo;s KI Wochenrückblick.<br>Quelle der Inhalte: die KI-Briefing-Editionen dieser Woche (Daten). Ohne zusätzliche Recherche zusammengefasst und ins Deutsche übertragen; fehlende Preise auf den Preisseiten der Hersteller ergänzt.</div>
+
+</section>
 <section class="edition" id="2026-kw47" data-kw="47" data-year="2026" data-range="16.11.–22.11.2026" data-date="2026-11-22">
 
   <header class="masthead">
