@@ -18,6 +18,10 @@ zusammen, ohne neue Recherche. Die neue Ausgabe kommt als `<section class="editi
 `<div id="editions">` in `index.html` und zusätzlich in das claude.ai-Artifact. Zeitstrahl, Suche und Navigation
 bauen sich daraus automatisch auf. CSS und Skript bleiben unverändert.
 
+## Weitere Seiten
+
+- **`/personal-agent/`**: „Dobby“, Architektur und Anleitung für einen persönlichen KI-Agenten. Quelle ist das claude.ai-Artifact „Dobby Architektur“; Änderungen dort und in `personal-agent/index.html` gemeinsam machen.
+
 ## Hosting
 
 - GitHub Pages aus `main`, Ordner `/`.
